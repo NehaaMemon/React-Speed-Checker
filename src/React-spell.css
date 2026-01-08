@@ -1,0 +1,153 @@
+body, html {
+  margin: 0;
+  width: 100% !important;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Side scroll rokne ke liye */
+}
+
+/* Container to center everything on screen */
+.app-container {
+    background: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* Vertical Center */
+    justify-content: center; /* Horizontal Center */
+    padding: 20px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+
+/* The Main Card UI */
+.main-card {
+    background: #1e293b;
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px; /* Limits width on big screens */
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 1px solid #334155;
+    position: relative;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.main-title { font-size: 2.8rem; color: #f8fafc; margin-bottom: 10px; font-weight: 800; }
+.cyan { color: #38bdf8; }
+.subtitle { color: #94a3b8; margin-bottom: 30px; font-size: 1.1rem; }
+
+/* Stats styling */
+.stats-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.stat-item { color: #94a3b8; font-size: 0.9rem; font-weight: 600; }
+.stat-item span { color: #38bdf8; font-size: 1.4rem; margin-left: 5px; }
+
+.critical span {
+    color: #ef4444;
+    animation: blink 0.6s infinite;
+}
+
+/* Text Display */
+.text-preview {
+    background: #0f172a;
+    padding: 25px;
+    border-radius: 16px;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: left;
+    border: 1px solid #334155;
+    min-height: 80px;
+}
+
+/* Input Area */
+.typing-area {
+    width: 100%;
+    height: 120px;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    padding: 15px;
+    color: #f8fafc;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.typing-area:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary { background: #38bdf8; color: #0f172a; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3); }
+.btn-primary.disabled { opacity: 0.3; cursor: not-allowed; }
+
+.btn-outline { background: transparent; color: #94a3b8; border: 1px solid #334155; }
+.btn-outline:hover { background: #334155; color: white; }
+
+/* Modal Styles */
+.modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 450px;
+    border: 2px solid #38bdf8;
+    text-align: center;
+    animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.trophy { font-size: 4rem; margin-bottom: 15px; }
+.feedback-text { color: #38bdf8; font-weight: 600; font-size: 1.2rem; margin-bottom: 25px; }
+
+.grid-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.grid-item { background: #0f172a; padding: 15px 5px; border-radius: 12px; border: 1px solid #334155; }
+.grid-item small { display: block; color: #64748b; font-size: 0.75rem; margin-bottom: 5px; }
+.grid-item strong { color: white; font-size: 1.1rem; }
+
+.modal-buttons { display: flex; gap: 15px; justify-content: center; }
+
+/* Keyframes */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes blink { 50% { opacity: 0.4; } }
+.pulse { animation: pulseAnim 2s infinite; }
+@keyframes pulseAnim { 0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(56, 189, 248, 0); } 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); } }
+
+/* Mobile Responsiveness */
+@media (max-width: 500px) {
+    .main-card { padding: 25px 20px; }
+    .main-title { font-size: 2rem; }
+    .modal-buttons { flex-direction: column-reverse; }
+    .grid-stats { grid-template-columns: 1fr; }
+}
